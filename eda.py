@@ -95,13 +95,13 @@ def plot_crop_distribution(df):
     crop_counts = crop_counts.sort_values("Total", ascending=False)
 
     fig, ax = plt.subplots(figsize=(12, 6))
-    x = np.arange(len(crop_counts))
-    w = 0.35
-    ax.bar(x - w/2, crop_counts["Healthy"],  width=w, label="Healthy",  color="#2ecc71")
-    ax.bar(x + w/2, crop_counts["Diseased"], width=w, label="Diseased", color="#e74c3c")
-    ax.set_xticks(x)
-    ax.set_xticklabels(crop_counts.index, rotation=45, ha="right", fontsize=9)
-    ax.set_ylabel("Jumlah Gambar")
+    y = np.arange(len(crop_counts))
+    h = 0.35
+    ax.barh(y - h/2, crop_counts["Healthy"],  height=h, label="Healthy",  color="#2ecc71")
+    ax.barh(y + h/2, crop_counts["Diseased"], height=h, label="Diseased", color="#e74c3c")
+    ax.set_yticks(y)
+    ax.set_yticklabels(crop_counts.index, fontsize=9)
+    ax.set_xlabel("Jumlah Gambar")
     ax.set_title("Distribusi Healthy vs Diseased per Tanaman", fontsize=14, fontweight="bold")
     ax.legend()
     plt.tight_layout()
@@ -168,11 +168,10 @@ def plot_indonesia_relevant(df):
     fig, ax = plt.subplots(figsize=(14, 6))
     colors = ["#2ecc71" if "healthy" in d.lower() else "#e74c3c"
               for d in counts["disease"]]
-    bars = ax.bar(counts["label"], counts["count"], color=colors)
-    ax.set_ylabel("Jumlah Gambar")
+    bars = ax.barh(counts["label"], counts["count"], color=colors)
+    ax.set_xlabel("Jumlah Gambar")
     ax.set_title("Tanaman & Penyakit Relevan untuk Indonesia", fontsize=14, fontweight="bold")
-    ax.bar_label(bars, rotation=90, padding=3, fontsize=7)
-    plt.xticks(rotation=45, ha="right", fontsize=7)
+    ax.bar_label(bars, padding=3, fontsize=7)
 
     patch_h = mpatches.Patch(color="#2ecc71", label="Healthy")
     patch_d = mpatches.Patch(color="#e74c3c", label="Diseased")
@@ -211,7 +210,7 @@ def plot_sample_images(df, n_classes=12, n_samples=3):
                 ax.set_title(str(e)[:20], fontsize=6)
 
     plt.suptitle(f"Sample Gambar per Kelas ({n_classes} kelas teratas)",
-                 fontsize=13, fontweight="bold")
+                 fontsize=13, fontweight="bold", y=1.02)
     plt.tight_layout()
     plt.savefig("eda_06_sample_images.png", dpi=120)
     plt.show()
